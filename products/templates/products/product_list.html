@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar — SHOPUZ</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #222;
+        }
+
+        .header h1 span {
+            color: #007bff;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .add-button {
+            background: #007bff;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .add-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .logout-button {
+            background: #343a40;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .logout-button:hover {
+            background: #212529;
+        }
+
+        /* Mahsulotlar */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+        }
+
+        /* Mahsulot rasmi */
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f1f3f5;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .product-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            color: #222;
+            word-break: break-word;
+        }
+
+        .product-info {
+            padding: 12px 0;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .product-info span:first-child {
+            color: #888;
+        }
+
+        .price {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .stock {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        /* Tugmalar */
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .button {
+            flex: 1;
+            text-align: center;
+            padding: 11px 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .edit {
+            background: #007bff;
+        }
+
+        .edit:hover {
+            background: #0056b3;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .delete:hover {
+            background: #b02a37;
+        }
+
+        /* Mahsulot yo'q bo'lsa */
+
+        .empty {
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 15px;
+            color: #777;
+            grid-column: 1 / -1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .empty .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Telefon uchun */
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .add-button,
+            .logout-button {
+                width: 100%;
+                text-align: center;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div>
+                <h1>SHOP<span>UZ</span></h1>
+                <p class="subtitle">
+                    Barcha mahsulotlaringiz bir joyda
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="{% url 'product_create' %}" class="add-button">
+                    + Yangi mahsulot
+                </a>
+
+                <a href="{% url 'logout' %}" class="logout-button">
+                    ↪ Chiqish
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Mahsulotlar -->
+
+        <div class="products">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    <!-- Rasm -->
+
+                    <div class="product-image">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            <div class="no-image">📦</div>
+                        {% endif %}
+
+                    </div>
+
+                    <h2>{{ product.name }}</h2>
+
+                    <div class="product-info">
+                        <span>Narxi:</span>
+                        <span class="price">
+                            {{ product.price }} $
+                        </span>
+                    </div>
+
+                    <div class="product-info">
+                        <span>Omborda:</span>
+                        <span class="stock">
+                            {{ product.stock_quantity }} ta
+                        </span>
+                    </div>
+
+                    {% if product.created_by == request.user %}
+
+                        <div class="actions">
+
+                            <a href="{% url 'product_update' product.pk %}"
+                               class="button edit">
+                                ✏️ Tahrirlash
+                            </a>
+
+                            <a href="{% url 'product_delete' product.pk %}"
+                               class="button delete">
+                                🗑️ O'chirish
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+
+                    <div class="icon">📦</div>
+
+                    <h2>Mahsulotlar mavjud emas</h2>
+
+                    <p>
+                        Hozircha do'konda hech qanday mahsulot yo'q.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

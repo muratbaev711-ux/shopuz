@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotni o‘chirish</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 628px;
+            border-radius: 12px;
+            padding: 60px 24px 46px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 32px;
+            font-size: 36px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        p {
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: #111;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .btn-danger {
+            background: #dc2447;
+        }
+
+        .btn-danger:hover {
+            background: #c11d3d;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Mahsulotni o‘chirish</h1>
+
+        <p><strong>{{ product.name }}</strong> mahsulotini o‘chirmoqchimisiz?</p>
+        <p>Bu amalni qaytarib bo‘lmaydi.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Ha, o‘chirish</button>
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">Bekor qilish</a>
+        </form>
+    </div>
+</body>
+</html>
